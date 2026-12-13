@@ -7,13 +7,12 @@ on:
 permissions:
   issues: write
 
-concurrency:
-  group: accept-${{ github.event.issue.number }}
-
 jobs:
   move:
     if: github.event.label.name == 'accepted'
     runs-on: ubuntu-latest
+    concurrency:
+      group: accept-${{ github.event.issue.number }}
     env:
       PUBLIC_REPO: ${{ github.repository }}
       PRIVATE_REPO: exportpng/crelius
