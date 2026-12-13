@@ -1,0 +1,65 @@
+name: Improvement
+description: Something works but could work better.
+labels: ["improvement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One improvement per issue. Read the [reporting guide](https://github.com/exportpng/crelius-feedback/blob/main/REPORTING.md) first.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The screen or part of Crelius.
+      placeholder: Feed
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How it works today
+      description: What you do now, and where it gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would be better
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who it's for
+      multiple: true
+      options:
+        - Member
+        - Lead
+        - Admin
+        - Finance head
+        - Brand owner
+        - Someone outside the workspace
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or sketch
+      description: Optional. Crop out private data.
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI use
+      description: Saying you used AI doesn't lower the priority.
+      options:
+        - I didn't use AI
+        - AI helped me write it; I checked every line
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've used this part of Crelius myself.
+          required: true
+        - label: I searched open issues and didn't find it.
+          required: true

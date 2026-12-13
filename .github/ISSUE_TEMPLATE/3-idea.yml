@@ -1,0 +1,60 @@
+name: Idea
+description: Something Crelius doesn't do yet.
+labels: ["idea", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the problem, not the feature. Read the [reporting guide](https://github.com/exportpng/crelius-feedback/blob/main/REPORTING.md) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you're trying to do, and what stops you.
+      placeholder: I can't tell who approved an expense once it's paid.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who it's for
+      multiple: true
+      options:
+        - Member
+        - Lead
+        - Admin
+        - Finance head
+        - Brand owner
+        - Someone outside the workspace
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often it comes up
+      options:
+        - Every day
+        - Every week
+        - Every month
+        - Rarely
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI use
+      description: Saying you used AI doesn't lower the priority.
+      options:
+        - I didn't use AI
+        - AI helped me write it; the idea is mine
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched open issues and didn't find it.
+          required: true

@@ -1,0 +1,71 @@
+name: Bug
+description: Something in Crelius is broken or wrong.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One problem per issue. Read the [reporting guide](https://github.com/exportpng/crelius-feedback/blob/main/REPORTING.md) first.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The screen or part of Crelius.
+      placeholder: Finance → Reports
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Numbered steps we can follow, from a screen anyone can reach.
+      placeholder: |
+        1. Open Finance → Reports
+        2. Publish a report
+        3. Click Share
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or recording
+      description: Drag files here. Crop out private data.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131, macOS
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI use
+      description: Saying you used AI doesn't lower the priority.
+      options:
+        - I didn't use AI
+        - AI helped me write it; I checked every line
+        - AI helped me find it; I reproduced it myself
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I saw this happen in Crelius myself.
+          required: true
+        - label: I searched open issues and didn't find it.
+          required: true
+        - label: It contains no passwords, keys or other people's data.
+          required: true
