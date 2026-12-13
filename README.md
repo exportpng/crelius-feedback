@@ -21,6 +21,6 @@ The code is private. Issues are public: anyone with a GitHub account can open on
 
 ## What happens next
 
-A maintainer reads each issue and labels it. Accepted issues move into the private tracker, and
-the public issue is closed with a note that says where it went. We may close issues that don't
+A maintainer reads each issue. Accepted issues are copied into the private tracker, and the public
+issue is closed with a comment saying so. We may close issues that don't
 follow the guide.

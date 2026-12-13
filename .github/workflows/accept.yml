@@ -1,0 +1,68 @@
+name: Accept issue
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: accept-${{ github.event.issue.number }}
+
+jobs:
+  move:
+    if: github.event.label.name == 'accepted'
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_REPO: ${{ github.repository }}
+      PRIVATE_REPO: exportpng/crelius
+      NUMBER: ${{ github.event.issue.number }}
+      MARKER: "<!-- crelius-accepted -->"
+    steps:
+      - name: Copy to the private repo
+        env:
+          GH_TOKEN: ${{ secrets.CRELIUS_ISSUES_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add the CRELIUS_ISSUES_TOKEN secret (fine-grained token, Issues read and write on $PRIVATE_REPO)."
+            exit 1
+          fi
+
+          # Skip if this issue was already copied (label removed and added again).
+          if gh api "repos/$PUBLIC_REPO/issues/$NUMBER/comments" --paginate --jq '.[].body' | grep -qF "$MARKER"; then
+            echo "Already copied."
+            exit 0
+          fi
+
+          gh api "repos/$PUBLIC_REPO/issues/$NUMBER" > issue.json
+          title=$(jq -r .title issue.json)
+          author=$(jq -r .user.login issue.json)
+          url=$(jq -r .html_url issue.json)
+          labels=$(jq -r '[.labels[].name] | join(",")' issue.json)
+
+          kind=enhancement
+          case ",$labels," in *,bug,*) kind=bug ;; esac
+
+          {
+            echo "From public issue $url, reported by \`$author\`."
+            echo
+            echo "---"
+            echo
+            jq -r '.body // ""' issue.json
+          } > body.md
+
+          private_url=$(gh issue create -R "$PRIVATE_REPO" --title "$title" --body-file body.md --label "$kind")
+          echo "Created $private_url"
+          echo "PRIVATE_URL=$private_url" >> "$GITHUB_ENV"
+
+      - name: Close the public issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf 'Accepted and moved to our private tracker.\n\n%s\n' "$MARKER" > comment.md
+          gh issue comment "$NUMBER" -R "$PUBLIC_REPO" --body-file comment.md
+          gh issue edit "$NUMBER" -R "$PUBLIC_REPO" --remove-label triage || true
+          gh issue close "$NUMBER" -R "$PUBLIC_REPO" --reason completed
